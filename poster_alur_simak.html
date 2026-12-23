@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Flow Wireframe SIMAK — PT Pelayanan Energi Batam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 6mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .poster-sheet {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin: 0 0 12px 0 !important;
+      }
+      .wf-row, .wf-branch-row {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      body[data-print-mode="all"] .poster-sheet {
+        display: block !important;
+        break-after: page;
+        page-break-after: always;
+      }
+      body[data-print-mode="all"] .poster-sheet:last-of-type {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+
+    .wf-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1.5px rgba(15, 23, 42, 0.25);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased p-0 m-0" data-print-mode="current">
+
+  <!-- Sticky Control Bar -->
+  <div class="no-print sticky top-0 z-40 backdrop-blur-md bg-white/95 border-b border-slate-200 px-4 py-3 mb-5 shadow-xs">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[#062d35] text-white flex items-center justify-center font-black text-xs shrink-0">
+          SPI
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm font-bold text-slate-900 truncate">User Flow Website SIMAK — Panduan Layar &amp; Klik per Role</h1>
+          <p class="text-xs text-slate-500 truncate">Format Wireflow visual: ikuti nomor langkah di atas layar &amp; garis panah dari tombol yang diklik menuju layar berikutnya.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="printSelected()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#158b9f] hover:bg-[#0d6373] text-white shadow-sm transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Cetak / PDF Tampilan Ini
+        </button>
+        <button onclick="printAll()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#062d35] hover:bg-[#094e5a] text-white shadow-sm transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"/></svg>
+          Cetak / PDF Semua Poster
+        </button>
+      </div>
+    </div>
+
+    <div id="role-tabs" class="max-w-7xl mx-auto mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 whitespace-nowrap"></div>
+  </div>
+
+  <!-- Poster Root -->
+  <main id="poster-root" class="max-w-7xl mx-auto px-3 sm:px-5 pb-12 space-y-8"></main>
+
+  <script>
+    const FLOW_POSTERS = [
+      {
+        role: 'login',
+        tabLabel: '0. Cara Login (Semua User)',
+        bannerTitle: 'User Flow — Masuk Website',
+        flowTitle: 'Cara Login Google Workspace SSO (@peb.co.id)',
+        flowSubtitle: 'Berlaku untuk seluruh pengguna SIMAK tanpa input email & password manual',
+        mainCols: 3,
+        mainSteps: [
+          {
+            num: 1,
+            title: 'Buka Website & Klik Masuk',
+            screen: {
+              kind: 'landing',
+              header: 'SIMAK — Beranda',
+              tag: 'Halaman Awal',
+              cta: 'Masuk / Mulai Sesi',
+              note: 'Tanpa form password'
+            }
+          },
+          {
+            num: 2,
+            title: 'Klik Masuk dengan Google',
+            screen: {
+              kind: 'sso-panel',
+              header: 'Google Workspace SSO',
+              cta: 'Masuk dengan Akun Google',
+              hint: 'Khusus @peb.co.id'
+            }
+          },
+          {
+            num: 3,
+            title: 'Pilih Email Resmi Kantor',
+            screen: {
+              kind: 'google-picker',
+              header: 'Pilih Akun Google',
+              activeEmail: 'nama@peb.co.id',
+              blockedEmail: '@gmail.com (ditolak)',
+              cta: 'Lanjutkan',
+              isBranchSource: true
+            }
+          }
+        ],
+        branchGridCols: 2,
+        branches: [
+          {
+            id: 'login-first',
+            badge: 'Login Pertama',
+            badgeColor: 'amber',
+            icon: 'user-plus',
+            steps: [
+              {
+                num: 4,
+                title: 'Lengkapi Profil Pegawai',
+                screen: {
+                  kind: 'form',
+                  header: 'Lengkapi Profil Pegawai',
+                  fields: ['NIP (Wajib) & Jabatan', 'Role & Divisi'],
+                  cta: 'Simpan Profil'
+                }
+              },
+              {
+                num: 5,
+                title: 'Masuk Dashboard',
+                screen: {
+                  kind: 'dashboard',
+                  sidebar: ['Dashboard', 'Menu Role', 'Keluar / Ganti Akun'],
+                  activeMenu: 'Dashboard',
+                  statLabel: 'Siap Digunakan',
+                  statusPill: 'Aktif sesuai Role',
+                  cta: 'Buka Menu'
+                }
+              }
+            ]
+          },
+          {
+            id: 'login-repeat',
+            badge: 'Sudah Terdaftar',
+            badgeColor: 'teal',
+            icon: 'check',
+            steps: [
+              {
+                num: 4,
+                title: 'Langsung ke Dashboard',
+                screen: {
+                  kind: 'dashboard',
+                  sidebar: ['Dashboard', 'Menu Role', 'Keluar'],
+                  activeMenu: 'Dashboard',
+                  statLabel: 'Sesi Aktif Otomatis',
+                  statusPill: 'Login Berikutnya',
+                  cta: 'Buka Dashboard'
+                }
+              }
+            ]
+          }
+        ],
+        footerNote: 'Jika muncul pesan error domain atau akun belum aktif, klik Ganti Akun di halaman login atau hubungi Administrator SIMAK.'
+      },
+
+      {
+        role: 'auditee',
+        tabLabel: '1. Staff / Asman / Manager',
+        bannerTitle: 'User Flow — Auditee',
+        flowTitle: 'Staff / Asman / Manager (3 Menu Utama)',
+        flowSubtitle: 'Monitoring Tindak Lanjut langsung ke SPI & pengajuan BAK Konsultasi (TTD basah)',
+        mainCols: 2,
+        mainSteps: [
+          {
+            num: 1,
+            title: 'Masuk Dashboard Auditee',
+            screen: {
+              kind: 'dashboard',
+              sidebar: ['Dashboard', 'Layanan Advisory', 'Tindak Lanjut'],
+              activeMenu: 'Dashboard',
+              statLabel: '3 Kartu TL Divisi + Cari BAK',
+              statusPill: 'Khusus Divisi Sendiri',
+              cta: 'Lihat Ringkasan'
+            }
+          },
+          {
+            num: 2,
+            title: 'Pilih Menu di Sidebar',
+            screen: {
+              kind: 'sidebar-pick',
+              header: 'Sidebar Menu Auditee',
+              items: ['Tindak Lanjut (Bukti TL)', 'Layanan Advisory (BAK)'],
+              cta: 'Pilih Menu',
+              isBranchSource: true
+            }
+          }
+        ],
+        branchGridCols: 3,
+        branches: [
+          {
+            id: 'auditee-tl',
+            badge: 'Tindak Lanjut',
+            badgeColor: 'teal',
+            icon: 'upload',
+            steps: [
+              {
+                num: 3,
+                title: 'Buka Temuan & TTD 2 Pihak',
+                screen: {
+                  kind: 'table',
+                  header: 'Daftar Tindak Lanjut Divisi',
+                  rowTitle: 'TTD basah Auditee + SPI di luar sistem',
+                  badgeText: 'Open / Revisi',
+                  badgeTone: 'amber',
+                  cta: 'Siap Upload'
+                }
+              },
+              {
+                num: 4,
+                title: 'Auditee Upload Scan 2 TTD',
+                screen: {
+                  kind: 'form',
+                  header: 'Unggah Scan Final (Staff/Asman/Mgr)',
+                  fields: ['Scan PDF sudah TTD Auditee & SPI', 'Langsung ke SPI (tanpa antre berjenjang)'],
+                  cta: 'Unggah & Kirim ke SPI'
+                }
+              },
+              {
+                num: 5,
+                title: 'Konfirmasi Auditor -> Closed',
+                screen: {
+                  kind: 'status',
+                  header: 'SPI Tidak Download/TTD Ulang',
+                  statusTitle: 'Auditor Konfirmasi Berkas Sah',
+                  statusTone: 'emerald',
+                  desc: 'Asman & Manager divisi dapat memantau',
+                  badgeText: 'Closed / Revisi'
+                }
+              }
+            ]
+          },
+          {
+            id: 'auditee-bak',
+            badge: 'Advisory (BAK)',
+            badgeColor: 'indigo',
+            icon: 'doc',
+            steps: [
+              {
+                num: 3,
+                title: 'Buat Form BAK & Kirim',
+                screen: {
+                  kind: 'form',
+                  header: 'Formulir BAK Konsultasi',
+                  fields: ['Topik & Pimpinan Klien', 'Lampiran Pendukung'],
+                  cta: 'Kirim ke KSPI'
+                }
+              },
+              {
+                num: 4,
+                title: 'Review KSPI & TTD Basah',
+                screen: {
+                  kind: 'wet-ttd',
+                  header: 'BAK Disetujui KSPI',
+                  cta: 'Export PDF',
+                  desc: 'TTD basah KSPI & Pimpinan Klien'
+                }
+              },
+              {
+                num: 5,
+                title: 'Auditee / SPI Upload Scan -> Closed',
+                screen: {
+                  kind: 'status',
+                  header: 'Arsip Resmi BAK',
+                  statusTitle: 'Diunggah Auditee/SPI -> Konfirmasi KSPI',
+                  statusTone: 'emerald',
+                  desc: 'Scan lengkap 2 TTD langsung sah',
+                  badgeText: 'Closed'
+                }
+              }
+            ]
+          }
+        ],
+        footerNote: 'Semua role Auditee (Staff, Asman, Manager) dapat mengunggah scan final bertanda tangan lengkap 2 pihak pada Tindak Lanjut (TTD Auditee+SPI) & BAK (TTD KSPI+Klien) agar SPI tinggal mengonfirmasi sah.'
+      },
+
+      {
+        role: 'auditor',
+        tabLabel: '2. Auditor SPI',
+        bannerTitle: 'User Flow — Auditor SPI',
+        flowTitle: 'Penyusunan PKPT, Assurance, Advisory & Monitoring TL',
+        flowSubtitle: 'Alur kerja Staf SPI dari unggah berkas hingga verifikasi bukti & unggah scan TTD basah',
+        mainCols: 2,
+        mainSteps: [
+          {
+            num: 1,
+            title: 'Cek Dashboard & Titik Merah',
+            screen: {
+              kind: 'dashboard',
+              sidebar: ['PKPT', 'Assurance', 'Advisory', 'Kegiatan', 'Kinerja'],
+              activeMenu: 'Assurance',
+              hasDot: true,
+              statLabel: 'Realisasi PKPT & TL',
+              statusPill: 'Notifikasi Aktif',
+              cta: 'Cek Antrean'
+            }
+          },
+          {
+            num: 2,
+            title: 'Pilih Jalur Dokumen SPI',
+            screen: {
+              kind: 'sidebar-pick',
+              header: 'Kategori Modul SPI',
+              items: ['Upload Biasa (PKPT/LHA)', 'ST Audit, ST QA & Scan BAK', 'Monitoring Tindak Lanjut'],
+              cta: 'Buka Submenu',
+              isBranchSource: true
+            }
+          }
+        ],
+        branchGridCols: 4,
+        branches: [
+          {
+            id: 'auditor-direct',
+            badge: 'Upload Biasa',
+            badgeColor: 'teal',
+            icon: 'file',
+            steps: [
+              {
+                num: 3,
+                title: 'Buka Modul Terkait',
+                screen: {
+                  kind: 'table',
+                  header: 'PKPT / PKA / KKA / LHA / Lap',
+                  rowTitle: 'Termasuk Pendamping & QA',
+                  badgeText: 'Upload Langsung',
+                  badgeTone: 'teal',
+                  cta: 'Tambah Baru'
+                }
+              },
+              {
+                num: 4,
+                title: 'Unggah Berkas / Kertas Kerja',
+                screen: {
+                  kind: 'form',
+                  header: 'Form Unggah Dokumen',
+                  fields: ['Judul & Tahun / Periode', 'File PDF / Kertas Kerja'],
+                  cta: 'Simpan / Kunci KK'
+                }
+              },
+              {
+                num: 5,
+                title: 'Langsung Arsip (Closed)',
+                screen: {
+                  kind: 'status',
+                  header: 'Dokumen Tersimpan',
+                  statusTitle: 'Otomatis Closed',
+                  statusTone: 'emerald',
+                  desc: 'Tanpa TTD basah / verifikasi lanjutan',
+                  badgeText: 'Closed'
+                }
+              }
+            ]
+          },
+          {
+            id: 'auditor-ttd',
+            badge: 'ST Audit / QA / BAK',
+            badgeColor: 'blue',
+            icon: 'pen',
+            steps: [
+              {
+                num: 3,
+                title: 'Buat Draft & Kirim KSPI',
+                screen: {
+                  kind: 'form',
+                  header: 'Form Surat Tugas (Audit/QA)',
+                  fields: ['Isi Surat / Lampiran', 'Review KSPI -> Direktur'],
+                  cta: 'Kirim ke KSPI'
+                }
+              },
+              {
+                num: 4,
+                title: 'Cetak & TTD Basah Kertas',
+                screen: {
+                  kind: 'wet-ttd',
+                  header: 'Siap TTD Basah',
+                  cta: 'Export PDF',
+                  desc: 'TTD Direktur (ST) / KSPI+Klien (BAK)'
+                }
+              },
+              {
+                num: 5,
+                title: 'Unggah Scan PDF 2 TTD',
+                screen: {
+                  kind: 'form',
+                  header: 'Upload Scan (SPI / Auditee BAK)',
+                  fields: ['Scan PDF sudah lengkap TTD basah', 'Catatan Unggah'],
+                  cta: 'Unggah Berkas TTD'
+                }
+              },
+              {
+                num: 6,
+                title: 'Konfirmasi KSPI -> Closed',
+                screen: {
+                  kind: 'status',
+                  header: 'Verifikasi Berkas Sah',
+                  statusTitle: 'Dikonfirmasi KSPI/Admin',
+                  statusTone: 'emerald',
+                  desc: 'Arsip resmi bertanda tangan basah',
+                  badgeText: 'Closed'
+                }
+              }
+            ]
+          },
+          {
+            id: 'auditor-tl',
+            badge: 'Monitoring TL',
+            badgeColor: 'amber',
+            icon: 'list',
+            steps: [
+              {
+                num: 3,
+                title: 'Terbitkan Temuan ke Auditee',
+                screen: {
+                  kind: 'table',
+                  header: 'Monitoring Tindak Lanjut',
+                  rowTitle: 'Kirim ke Staff / Asman / Manager',
+                  badgeText: 'TTD 2 Pihak & Upload Auditee',
+                  badgeTone: 'teal',
+                  cta: 'Terbitkan TL'
+                }
+              },
+              {
+                num: 4,
+                title: 'Auditee Upload 2 TTD -> Konfirmasi',
+                screen: {
+                  kind: 'review',
+                  header: 'Cek Scan 2 TTD (Auditee & SPI)',
+                  subtitle: 'Diunggah Auditee (SPI tak TTD ulang)',
+                  approveLabel: 'Konfirmasi Berkas Sah',
+                  rejectLabel: 'Tolak / Minta Revisi'
+                }
+              },
+              {
+                num: 5,
+                title: 'Semua Closed -> KSPI Approve',
+                screen: {
+                  kind: 'wet-ttd',
+                  header: 'Dokumen Induk Disetujui KSPI',
+                  cta: 'Export PDF',
+                  desc: 'TTD Basah Auditor & KSPI'
+                }
+              },
+              {
+                num: 6,
+                title: 'Upload Scan Laporan Induk',
+                screen: {
+                  kind: 'status',
+                  header: 'Arsip Laporan Monitoring TL',
+                  statusTitle: 'Scan TTD Induk Dikonfirmasi KSPI',
+                  statusTone: 'emerald',
+                  desc: 'Laporan induk resmi selesai',
+                  badgeText: 'Closed'
+                }
+              }
+            ]
+          }
+        ],
+        footerNote: 'Pada Monitoring TL, berkas item sudah di-TTD basah 2 pihak (Auditee & SPI) sebelum diunggah Auditee, sehingga Auditor tinggal 1 klik Konfirmasi Sah tanpa download/TTD ulang.'
+      },
+
+      {
+        role: 'kspi',
+        tabLabel: '3. KSPI (Kepala SPI)',
+        bannerTitle: 'User Flow — KSPI',
+        flowTitle: 'Review Substansi Dokumen & Konfirmasi Berkas Scan TTD Basah',
+        flowSubtitle: 'Cek titik merah di sidebar untuk memeriksa dokumen yang menunggu tindakan KSPI',
+        mainCols: 2,
+        mainSteps: [
+          {
+            num: 1,
+            title: 'Cek Titik Merah Sidebar',
+            screen: {
+              kind: 'dashboard',
+              sidebar: ['PKPT', 'Assurance', 'Advisory', 'Kegiatan Lainnya'],
+              activeMenu: 'Assurance',
+              hasDot: true,
+              statLabel: 'Ada Tugas Menunggu KSPI',
+              statusPill: 'Titik Merah Aktif',
+              cta: 'Buka Menu'
+            }
+          },
+          {
+            num: 2,
+            title: 'Pilih Tahap Antrean KSPI',
+            screen: {
+              kind: 'sidebar-pick',
+              header: '2 Jenis Antrean KSPI',
+              items: ['Menunggu Review Substansi', 'Menunggu Konfirmasi Berkas TTD'],
+              cta: 'Buka Dokumen',
+              isBranchSource: true
+            }
+          }
+        ],
+        branchGridCols: 3,
+        branches: [
+          {
+            id: 'kspi-substansi',
+            badge: 'Review Substansi',
+            badgeColor: 'teal',
+            icon: 'review',
+            steps: [
+              {
+                num: 3,
+                title: 'Periksa Isi / Review BAK',
+                screen: {
+                  kind: 'review',
+                  header: 'ST / BAK / Mon. TL',
+                  approveLabel: 'Setujui Substansi',
+                  rejectLabel: 'Kembalikan Revisi'
+                }
+              },
+              {
+                num: 4,
+                title: 'Teruskan / Siap Cetak',
+                screen: {
+                  kind: 'status',
+                  header: 'Substansi Disetujui',
+                  statusTitle: 'Lanjut ke Tahap Berikut',
+                  statusTone: 'teal',
+                  desc: 'ST ke Direktur; BAK & TL siap cetak',
+                  badgeText: 'Siap TTD Basah'
+                }
+              },
+              {
+                num: 5,
+                title: 'TTD Basah Kertas (BAK/TL)',
+                screen: {
+                  kind: 'wet-ttd',
+                  header: 'Tanda Tangan Basah',
+                  cta: 'TTD Kertas',
+                  desc: 'Kemudian Staf SPI upload scan PDF'
+                }
+              }
+            ]
+          },
+          {
+            id: 'kspi-scan',
+            badge: 'Konfirmasi Scan',
+            badgeColor: 'amber',
+            icon: 'check',
+            steps: [
+              {
+                num: 3,
+                title: 'Buka Menu Konfirmasi TTD',
+                screen: {
+                  kind: 'table',
+                  header: 'Antrean Konfirmasi Scan',
+                  rowTitle: 'Scan PDF dari SPI',
+                  badgeText: 'Menunggu Konfirmasi',
+                  badgeTone: 'amber',
+                  cta: 'Lihat Berkas'
+                }
+              },
+              {
+                num: 4,
+                title: 'Periksa Kelengkapan TTD Basah',
+                screen: {
+                  kind: 'review',
+                  header: 'Verifikasi Scan PDF',
+                  approveLabel: 'Konfirmasi Berkas Sah',
+                  rejectLabel: 'Tolak Berkas Scan'
+                }
+              },
+              {
+                num: 5,
+                title: 'Dokumen Resmi Closed',
+                screen: {
+                  kind: 'status',
+                  header: 'Arsip Sah Tersimpan',
+                  statusTitle: '1 Klik Terkonfirmasi',
+                  statusTone: 'emerald',
+                  desc: 'Jika ditolak, SPI unggah ulang scan',
+                  badgeText: 'Closed'
+                }
+              }
+            ]
+          }
+        ],
+        footerNote: 'Admin juga dapat membantu konfirmasi 1 klik berkas scan TTD basah apabila KSPI sedang berhalangan.'
+      },
+
+      {
+        role: 'direktur',
+        tabLabel: '4. Direktur',
+        bannerTitle: 'User Flow — Direktur',
+        flowTitle: 'Review & Persetujuan Surat Tugas (Audit & QA)',
+        flowSubtitle: 'Tindakan di website hanya pada Surat Tugas sebelum dicetak untuk tanda tangan basah',
+        mainCols: 3,
+        mainSteps: [
+          {
+            num: 1,
+            title: 'Cek Titik Merah Sidebar',
+            screen: {
+              kind: 'dashboard',
+              sidebar: ['Dashboard', 'Assurance', 'Kegiatan (QA)', 'Laporan'],
+              activeMenu: 'Assurance',
+              hasDot: true,
+              statLabel: 'Surat Tugas Menunggu',
+              statusPill: 'Perlu Review',
+              cta: 'Buka Daftar'
+            }
+          },
+          {
+            num: 2,
+            title: 'Pilih Surat Tugas Menunggu',
+            screen: {
+              kind: 'table',
+              header: 'ST Audit / ST QA',
+              rowTitle: 'Status: Menunggu Review Direktur',
+              badgeText: 'Pending Direktur',
+              badgeTone: 'amber',
+              cta: 'Buka Detail'
+            }
+          },
+          {
+            num: 3,
+            title: 'Periksa Substansi Surat Tugas',
+            screen: {
+              kind: 'review',
+              header: 'Tindakan Review Direktur',
+              approveLabel: 'Setujui Substansi',
+              rejectLabel: 'Kembalikan Revisi',
+              isBranchSource: true
+            }
+          }
+        ],
+        branchGridCols: 2,
+        branches: [
+          {
+            id: 'dir-revisi',
+            badge: 'Minta Revisi',
+            badgeColor: 'amber',
+            icon: 'undo',
+            steps: [
+              {
+                num: 4,
+                title: 'Kembali ke Tim SPI',
+                screen: {
+                  kind: 'status',
+                  header: 'Catatan Revisi Terkirim',
+                  statusTitle: 'Dikembalikan ke SPI',
+                  statusTone: 'amber',
+                  desc: 'Auditor memperbaiki lalu ajukan ulang',
+                  badgeText: 'Perlu Revisi'
+                }
+              }
+            ]
+          },
+          {
+            id: 'dir-setuju',
+            badge: 'Setujui Isi',
+            badgeColor: 'teal',
+            icon: 'check',
+            steps: [
+              {
+                num: 4,
+                title: 'Status Siap Cetak TTD Basah',
+                screen: {
+                  kind: 'wet-ttd',
+                  header: 'Disetujui Direktur',
+                  cta: 'Dicetak SPI',
+                  desc: 'Tim SPI mencetak PDF Surat Tugas'
+                }
+              },
+              {
+                num: 5,
+                title: 'TTD Basah di Kertas (Selesai)',
+                screen: {
+                  kind: 'status',
+                  header: 'Selesai di Web untuk Direktur',
+                  statusTitle: 'TTD Basah Fisik di Kertas',
+                  statusTone: 'emerald',
+                  desc: 'Scan PDF diurus SPI & dikonfirmasi KSPI',
+                  badgeText: 'Tidak Perlu Klik Lagi'
+                }
+              }
+            ]
+          }
+        ],
+        footerNote: 'Direktur tetap dapat melihat & memantau seluruh dokumen PKPT, Advisory, Monitoring TL, dan Laporan Kinerja setiap saat.'
+      },
+
+      {
+        role: 'komisaris',
+        tabLabel: '5. Komisaris',
+        bannerTitle: 'User Flow — Komisaris',
+        flowTitle: 'Pengawasan, Tinjau Dokumen & Unduh Arsip Resmi (Read-Only)',
+        flowSubtitle: 'Alur akses cepat 5 kartu modul dari Dashboard Komisaris tanpa tombol upload atau approval',
+        mainCols: 4,
+        mainSteps: [
+          {
+            num: 1,
+            title: 'Buka Dashboard Komisaris',
+            screen: {
+              kind: 'komisaris-dash',
+              header: 'Navigasi Utama (5 Kartu)',
+              cards: ['PKPT', 'Assurance', 'Advisory', 'Kegiatan Lain', 'Kinerja'],
+              cta: 'Pilih Kartu'
+            }
+          },
+          {
+            num: 2,
+            title: 'Pilih Submenu Modul',
+            screen: {
+              kind: 'sidebar-pick',
+              header: 'Submenu Modul Dipilih',
+              items: ['Daftar Dokumen & Laporan', 'Ringkasan Realisasi PKPT/TL'],
+              cta: 'Buka Daftar'
+            }
+          },
+          {
+            num: 3,
+            title: 'Buka Detail Dokumen',
+            screen: {
+              kind: 'table',
+              header: 'Daftar Arsip Dokumen',
+              rowTitle: 'Dokumen / Laporan Resmi',
+              badgeText: 'Closed',
+              badgeTone: 'teal',
+              cta: 'Lihat Detail'
+            }
+          },
+          {
+            num: 4,
+            title: 'Pratinjau & Unduh PDF',
+            screen: {
+              kind: 'status',
+              header: 'Arsip Resmi (Read-Only)',
+              statusTitle: 'Lihat / Unduh Scan TTD',
+              statusTone: 'emerald',
+              desc: 'Hanya baca untuk fungsi pengawasan',
+              badgeText: 'Unduh PDF'
+            }
+          }
+        ],
+        branchGridCols: 0,
+        branches: [],
+        footerNote: 'Seluruh dokumen resmi bertanda tangan basah yang sudah berstatus Closed tersedia untuk dilihat maupun diunduh langsung.'
+      },
+
+      {
+        role: 'admin',
+        tabLabel: '6. Admin',
+        bannerTitle: 'User Flow — Administrator',
+        flowTitle: 'Manajemen User, Audit Trail, Backup Berkas & Pendampingan Arsip',
+        flowSubtitle: 'Menu Administrasi pada bagian bawah sidebar untuk pengelolaan akun, log aktivitas, dan backup ZIP',
+        mainCols: 2,
+        mainSteps: [
+          {
+            num: 1,
+            title: 'Masuk Dashboard Admin',
+            screen: {
+              kind: 'dashboard',
+              sidebar: ['Dashboard', 'Semua Modul', 'Administrasi'],
+              activeMenu: 'Administrasi',
+              statLabel: 'Akses Penuh Sistem',
+              statusPill: 'Administrator',
+              cta: 'Buka Administrasi'
+            }
+          },
+          {
+            num: 2,
+            title: 'Pilih Submenu Administrasi',
+            screen: {
+              kind: 'sidebar-pick',
+              header: 'Submenu Administrasi',
+              items: ['1. Manajemen User', '2. Audit Trail', '3. Backup Berkas'],
+              cta: 'Pilih Submenu',
+              isBranchSource: true
+            }
+          }
+        ],
+        branchGridCols: 2,
+        branches: [
+          {
+            id: 'adm-users',
+            badge: 'Manajemen User',
+            badgeColor: 'teal',
+            icon: 'user-plus',
+            steps: [
+              {
+                num: 3,
+                title: 'Tambah / Edit / Nonaktifkan Akun',
+                screen: {
+                  kind: 'table',
+                  header: 'Daftar User SIMAK',
+                  rowTitle: 'Atur Role & Divisi User',
+                  badgeText: 'Aktif / Nonaktif',
+                  badgeTone: 'teal',
+                  cta: 'Edit / Import'
+                }
+              },
+              {
+                num: 4,
+                title: 'Import User Massal CSV',
+                screen: {
+                  kind: 'form',
+                  header: 'Import Data Pegawai',
+                  fields: ['Unduh Template CSV', 'Unggah File CSV User'],
+                  cta: 'Proses Import'
+                }
+              }
+            ]
+          },
+          {
+            id: 'adm-audit',
+            badge: 'Audit Trail',
+            badgeColor: 'indigo',
+            icon: 'list',
+            steps: [
+              {
+                num: 3,
+                title: 'Filter Aktivitas Sistem',
+                screen: {
+                  kind: 'form',
+                  header: 'Filter Log Audit Trail',
+                  fields: ['Jenis Aksi & Nama / IP', 'Rentang Tanggal'],
+                  cta: 'Terapkan Filter'
+                }
+              },
+              {
+                num: 4,
+                title: 'Pantau Riwayat Lengkap',
+                screen: {
+                  kind: 'table',
+                  header: 'Catatan Jejak Audit',
+                  rowTitle: 'Login, Upload, Approval, Backup',
+                  badgeText: 'Tercatat Otomatis',
+                  badgeTone: 'emerald',
+                  cta: 'Cek Detail'
+                }
+              }
+            ]
+          },
+          {
+            id: 'adm-backup',
+            badge: 'Backup Berkas',
+            badgeColor: 'amber',
+            icon: 'zip',
+            steps: [
+              {
+                num: 3,
+                title: 'Pilih Filter Modul & Tahun',
+                screen: {
+                  kind: 'form',
+                  header: 'Backup Arsip Berkas',
+                  fields: ['Filter Menu / Modul & Tahun', 'Cek Jumlah Lampiran & PDF'],
+                  cta: 'Siapkan Paket'
+                }
+              },
+              {
+                num: 4,
+                title: 'Unduh Arsip .ZIP Lokal',
+                screen: {
+                  kind: 'status',
+                  header: 'Backup Berhasil Diunduh',
+                  statusTitle: 'File .ZIP Tersimpan',
+                  statusTone: 'emerald',
+                  desc: 'Otomatis tercatat ke Audit Trail',
+                  badgeText: 'Unduh Backup .ZIP'
+                }
+              }
+            ]
+          }
+        ],
+        footerNote: 'Wewenang tambahan Admin: membantu konfirmasi 1 klik berkas scan TTD basah (bersama KSPI) dan membuka kunci Kertas Kerja PKPT (Reopen ke Draft).'
+      }
+    ];
+
+    function iconSvg(name) {
+      const icons = {
+        'user-plus': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>',
+        'check': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>',
+        'upload': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>',
+        'doc': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>',
+        'file': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>',
+        'pen': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>',
+        'list': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
+        'review': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 12l2 2 4-4"/>',
+        'undo': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>',
+        'zip': '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>'
+      };
+      return `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">${icons[name] || icons['check']}</svg>`;
+    }
+
+    function renderMiniScreen(stepId, s, hasOutgoingArrow) {
+      const dotHtml = hasOutgoingArrow
+        ? `<span class="wf-dot bg-[#10b981]" data-from="${stepId}"></span>`
+        : '';
+
+      let bodyHtml = '';
+
+      if (s.kind === 'landing') {
+        bodyHtml = `
+          <div class="bg-[#062d35] text-white px-2.5 py-2 flex items-center justify-between gap-2">
+            <span class="text-xs font-black tracking-tight">SIMAK</span>
+            <span class="px-2 py-0.5 rounded bg-[#158b9f] text-white text-xs font-bold">Masuk</span>
+          </div>
+          <div class="p-3 flex-1 flex flex-col justify-between gap-2 bg-gradient-to-br from-[#e8f7f9]/60 to-white">
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-slate-800">${s.tag}</div>
+              <div class="h-2 w-4/5 rounded-full bg-slate-200"></div>
+              <div class="h-2 w-3/5 rounded-full bg-slate-200"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-xs text-slate-500">${s.note}</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#158b9f] text-white text-xs font-bold shadow-xs">
+                <span>${s.cta}</span>${dotHtml}
+              </span>
+            </div>
+          </div>`;
+      } else if (s.kind === 'sso-panel') {
+        bodyHtml = `
+          <div class="p-3 flex-1 flex flex-col justify-between gap-2 bg-slate-50">
+            <div class="text-xs font-bold text-slate-800 text-center">${s.header}</div>
+            <div class="rounded-lg border-2 border-[#158b9f] bg-white p-2.5 flex items-center justify-between gap-2 shadow-xs">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-4 h-4 rounded-full bg-[#158b9f] text-white text-xs font-black flex items-center justify-center shrink-0">G</span>
+                <span class="text-xs font-bold text-slate-900 truncate">${s.cta}</span>
+              </div>
+              ${dotHtml}
+            </div>
+            <div class="text-xs text-center text-slate-500">${s.hint}</div>
+          </div>`;
+      } else if (s.kind === 'google-picker') {
+        bodyHtml = `
+          <div class="p-3 flex-1 flex flex-col justify-between gap-2 bg-slate-100/70">
+            <div class="rounded-lg bg-white border border-slate-200 p-2 space-y-1.5 shadow-xs">
+              <div class="text-xs font-bold text-slate-800">${s.header}</div>
+              <div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded bg-[#e8f7f9] border border-[#158b9f]">
+                <span class="text-xs font-bold text-[#063b45] font-mono truncate">${s.activeEmail}</span>
+                ${dotHtml}
+              </div>
+              <div class="px-2 py-0.5 rounded bg-rose-50 border border-rose-200 text-xs text-rose-700 line-through truncate">${s.blockedEmail}</div>
+            </div>
+          </div>`;
+      } else if (s.kind === 'dashboard') {
+        const navItems = s.sidebar.map(item => {
+          const isAct = item === s.activeMenu;
+          const dotMark = isAct && s.hasDot ? '<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>' : '';
+          return `<div class="flex items-center justify-between gap-1 px-1.5 py-0.5 rounded text-xs ${isAct ? 'bg-[#158b9f] text-white font-bold' : 'text-teal-100/90'}"><span class="truncate">${item}</span>${dotMark}</div>`;
+        }).join('');
+        bodyHtml = `
+          <div class="flex flex-1 min-h-[140px]">
+            <div class="w-28 bg-[#062d35] p-2 flex flex-col gap-1 shrink-0">
+              <div class="text-xs font-black text-white pb-1 border-b border-white/15">SIMAK</div>
+              ${navItems}
+            </div>
+            <div class="flex-1 p-2.5 flex flex-col justify-between gap-2 bg-slate-50">
+              <div class="space-y-1.5">
+                <div class="text-xs font-bold text-slate-800 leading-snug">${s.statLabel}</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <div class="h-6 rounded bg-white border border-slate-200"></div>
+                  <div class="h-6 rounded bg-[#e8f7f9] border border-[#90d9e5]"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-semibold truncate">${s.statusPill}</span>
+                ${hasOutgoingArrow ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#158b9f] text-white text-xs font-bold shrink-0"><span>&rarr;</span>${dotHtml}</span>` : ''}
+              </div>
+            </div>
+          </div>`;
+      } else if (s.kind === 'sidebar-pick') {
+        const listHtml = s.items.map((it, idx) => `
+          <div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-md ${(s.isBranchSource || idx === 0) ? 'bg-[#e8f7f9] border border-[#158b9f] text-[#063b45]' : 'bg-white border border-slate-200 text-slate-700'} text-xs font-semibold">
+            <span class="truncate">${it}</span>
+            ${!s.isBranchSource && idx === 0 && hasOutgoingArrow ? dotHtml : ''}
+          </div>
+        `).join('');
+        bodyHtml = `
+          <div class="flex flex-1 min-h-[140px]">
+            <div class="w-4 bg-[#062d35] shrink-0"></div>
+            <div class="flex-1 p-2.5 flex flex-col justify-between gap-1.5 bg-slate-50">
+              <div class="text-xs font-bold text-slate-800">${s.header}</div>
+              <div class="relative space-y-1.5 ${s.isBranchSource ? 'p-1.5 rounded-lg border border-dashed border-[#158b9f] bg-white/70' : ''}">
+                ${listHtml}
+                ${s.isBranchSource && hasOutgoingArrow ? `<span class="wf-dot bg-[#10b981] absolute -right-1.5 top-1/2 -translate-y-1/2" data-from="${stepId}"></span>` : ''}
+              </div>
+            </div>
+          </div>`;
+      } else if (s.kind === 'komisaris-dash') {
+        const cardChips = s.cards.map((c, idx) => `
+          <span class="px-2 py-0.5 rounded border text-xs font-semibold ${idx === 0 ? 'bg-[#e8f7f9] border-[#158b9f] text-[#063b45]' : 'bg-white border-slate-200 text-slate-700'}">${c}</span>
+        `).join('');
+        bodyHtml = `
+          <div class="flex flex-1 min-h-[140px]">
+            <div class="w-4 bg-[#062d35] shrink-0"></div>
+            <div class="flex-1 p-2.5 flex flex-col justify-between gap-2 bg-slate-50">
+              <div class="space-y-1.5">
+                <div class="text-xs font-bold text-slate-800">${s.header}</div>
+                <div class="flex flex-wrap gap-1">${cardChips}</div>
+              </div>
+              <div class="flex justify-end">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#158b9f] text-white text-xs font-bold shadow-xs">
+                  <span>${s.cta}</span>${dotHtml}
+                </span>
+              </div>
+            </div>
+          </div>`;
+      } else if (s.kind === 'form') {
+        const fieldHtml = s.fields.map(f => `
+          <div class="px-2 py-1 rounded bg-white border border-slate-200 text-xs text-slate-700 truncate">${f}</div>
+        `).join('');
+        bodyHtml = `
+          <div class="flex flex-1 min-h-[140px]">
+            <div class="w-4 bg-[#062d35] shrink-0"></div>
+            <div class="flex-1 p-2.5 flex flex-col justify-between gap-2 bg-slate-50">
+              <div class="space-y-1.5">
+                <div class="text-xs font-bold text-slate-800 truncate">${s.header}</div>
+                ${fieldHtml}
+              </div>
+              <div class="flex justify-end">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#158b9f] text-white text-xs font-bold shadow-xs">
+                  <span class="truncate">${s.cta}</span>${dotHtml}
+                </span>
+              </div>
+            </div>
+          </div>`;
+      } else if (s.kind === 'table') {
+        const toneMap = {
+          amber: 'bg-amber-100 text-amber-800 border-amber-200',
+          teal: 'bg-[#e8f7f9] text-[#063b45] border-[#90d9e5]',
+          emerald: 'bg-emerald-100 text-emerald-800 border-emerald-200'
+        };
+        bodyHtml = `
+          <div class="flex flex-1 min-h-[140px]">
+            <div class="w-4 bg-[#062d35] shrink-0"></div>
+            <div class="flex-1 p-2.5 flex flex-col justify-between gap-2 bg-slate-50">
+              <div class="space-y-1.5">
+                <div class="text-xs font-bold text-slate-800 truncate">${s.header}</div>
+                <div class="rounded-lg bg-white border border-slate-200 p-2 space-y-1">
+                  <div class="text-xs text-slate-700 font-medium truncate">${s.rowTitle}</div>
+                  <span class="inline-block px-2 py-0.5 rounded-full border text-xs font-semibold ${toneMap[s.badgeTone] || toneMap.teal}">${s.badgeText}</span>
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0d6373] text-white text-xs font-bold">
+                  <span>${s.cta}</span>${dotHtml}
+                </span>
+              </div>
+            </div>
+          </div>`;
+      } else if (s.kind === 'review') {
+        bodyHtml = `
+          <div class="flex flex-1 min-h-[140px]">
+            <div class="w-4 bg-[#062d35] shrink-0"></div>
+            <div class="flex-1 p-2.5 flex flex-col justify-between gap-2 bg-slate-50">
+              <div class="space-y-1">
+                <div class="text-xs font-bold text-slate-800 truncate">${s.header}</div>
+                ${s.subtitle ? `<div class="text-xs text-[#0d6373] font-medium truncate">${s.subtitle}</div>` : '<div class="h-5 rounded bg-white border border-slate-200"></div>'}
+              </div>
+              <div class="relative flex flex-col gap-1 ${s.isBranchSource ? 'p-1.5 rounded-lg border border-dashed border-[#158b9f] bg-white/80' : ''}">
+                <span class="inline-flex items-center justify-between gap-1 px-2 py-1 rounded bg-emerald-600 text-white text-xs font-bold">
+                  <span class="truncate">${s.approveLabel}</span>${!s.isBranchSource ? dotHtml : ''}
+                </span>
+                <span class="px-2 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold truncate">${s.rejectLabel}</span>
+                ${s.isBranchSource && hasOutgoingArrow ? `<span class="wf-dot bg-[#10b981] absolute -right-1.5 top-1/2 -translate-y-1/2" data-from="${stepId}"></span>` : ''}
+              </div>
+            </div>
+          </div>`;
+      } else if (s.kind === 'wet-ttd') {
+        bodyHtml = `
+          <div class="flex flex-1 min-h-[140px]">
+            <div class="w-4 bg-[#062d35] shrink-0"></div>
+            <div class="flex-1 p-2.5 flex flex-col justify-between gap-2 bg-blue-50/40">
+              <div class="space-y-1">
+                <div class="text-xs font-bold text-blue-950 truncate">${s.header}</div>
+                <div class="text-xs text-slate-700 leading-snug">${s.desc}</div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-white border border-blue-200 text-blue-800 text-xs font-semibold">TTD Kertas</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#158b9f] text-white text-xs font-bold">
+                  <span>${s.cta}</span>${dotHtml}
+                </span>
+              </div>
+            </div>
+          </div>`;
+      } else if (s.kind === 'status') {
+        const bgTone = s.statusTone === 'emerald'
+          ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+          : s.statusTone === 'amber'
+            ? 'bg-amber-50 border-amber-200 text-amber-900'
+            : 'bg-[#e8f7f9] border-[#90d9e5] text-[#063b45]';
+        const pillTone = s.statusTone === 'emerald'
+          ? 'bg-emerald-600 text-white'
+          : s.statusTone === 'amber'
+            ? 'bg-amber-600 text-white'
+            : 'bg-[#158b9f] text-white';
+        bodyHtml = `
+          <div class="flex flex-1 min-h-[140px]">
+            <div class="w-4 bg-[#062d35] shrink-0"></div>
+            <div class="flex-1 p-2.5 flex flex-col justify-between gap-2 ${bgTone}">
+              <div class="space-y-1">
+                <div class="text-xs font-bold truncate">${s.header}</div>
+                <div class="text-xs font-semibold">${s.statusTitle}</div>
+                <div class="text-xs opacity-90 leading-snug">${s.desc}</div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold ${pillTone}">
+                  <span>${s.badgeText}</span>
+                </span>
+                ${hasOutgoingArrow ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#158b9f] text-white text-xs font-bold shrink-0"><span>&rarr;</span>${dotHtml}</span>` : ''}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="wf-step flex flex-col" data-step-card="${stepId}">
+          <div class="flex items-center gap-2 mb-2 px-0.5 min-w-0">
+            <span class="w-6 h-6 rounded-full bg-[#158b9f] text-white text-xs font-extrabold flex items-center justify-center shrink-0 shadow-xs">${s._num}</span>
+            <span class="text-xs font-bold text-slate-900 leading-tight truncate" title="${s._title}">${s._title}</span>
+          </div>
+          <div class="wf-screen bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col flex-1" data-target="${stepId}">
+            <div class="px-2.5 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center gap-2">
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="flex-1 h-2.5 rounded bg-white border border-slate-200"></div>
+            </div>
+            ${bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPosters() {
+      const tabsEl = document.getElementById('role-tabs');
+      const rootEl = document.getElementById('poster-root');
+
+      const tabButtons = [
+        `<button data-tab="all" onclick="selectTab('all')" class="tab-btn px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-[#158b9f] text-white">Semua Poster</button>`
+      ];
+      FLOW_POSTERS.forEach(p => {
+        tabButtons.push(
+          `<button data-tab="${p.role}" onclick="selectTab('${p.role}')" class="tab-btn px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-slate-200 text-slate-800">${p.tabLabel}</button>`
+        );
+      });
+      tabsEl.innerHTML = tabButtons.join('');
+
+      rootEl.innerHTML = FLOW_POSTERS.map(poster => {
+        const mainColsClass = poster.mainCols === 4
+          ? 'md:grid-cols-4'
+          : poster.mainCols === 3
+            ? 'md:grid-cols-3'
+            : 'md:grid-cols-2 md:max-w-3xl';
+
+        let branchSourceStepId = null;
+        const mainCardsHtml = poster.mainSteps.map((step, idx) => {
+          const stepId = `${poster.role}-m-${idx}`;
+          const isLastMain = idx === poster.mainSteps.length - 1;
+          const hasBranch = poster.branches.length > 0 && (step.screen.isBranchSource || isLastMain);
+          if (hasBranch && !branchSourceStepId) branchSourceStepId = stepId;
+          const hasOut = !isLastMain || hasBranch;
+          return renderMiniScreen(stepId, { ...step.screen, _num: step.num, _title: step.title }, hasOut);
+        }).join('');
+
+        const badgeColorMap = {
+          teal: 'bg-[#158b9f] text-white',
+          amber: 'bg-amber-600 text-white',
+          indigo: 'bg-indigo-600 text-white',
+          blue: 'bg-blue-600 text-white'
+        };
+
+        const branchRowsHtml = poster.branches.map((br, bIdx) => {
+          const totalGridCols = poster.branchGridCols === 4
+            ? 'md:grid-cols-[140px_repeat(4,minmax(0,1fr))]'
+            : poster.branchGridCols === 3
+              ? 'md:grid-cols-[140px_repeat(3,minmax(0,1fr))]'
+              : 'md:grid-cols-[140px_repeat(2,minmax(0,1fr))]';
+
+          const brStepsHtml = br.steps.map((st, sIdx) => {
+            const stepId = `${poster.role}-b${bIdx}-s${sIdx}`;
+            const hasOut = sIdx < br.steps.length - 1;
+            return renderMiniScreen(stepId, { ...st.screen, _num: st.num, _title: st.title }, hasOut);
+          }).join('');
+
+          return `
+            <div class="wf-branch-row grid grid-cols-1 ${totalGridCols} gap-x-7 gap-y-4 items-center md:pl-7" data-branch-id="${br.id}">
+              <div class="flex md:justify-center">
+                <div class="wf-branch-pill relative inline-flex md:flex-col items-center justify-center gap-2 px-3 py-3 rounded-xl shadow-sm w-full md:w-32 text-center ${badgeColorMap[br.badgeColor] || badgeColorMap.teal}" data-target="pill-${br.id}" data-branch-first="${poster.role}-b${bIdx}-s0">
+                  <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
+                    ${iconSvg(br.icon)}
+                  </div>
+                  <span class="text-xs font-extrabold leading-tight">${br.badge}</span>
+                  <span class="wf-dot bg-white !border-[#062d35] hidden md:block md:absolute md:-right-1.5 md:top-1/2 md:-translate-y-1/2" data-from="pill-${br.id}"></span>
+                </div>
+              </div>
+              ${brStepsHtml}
+            </div>
+          `;
+        }).join('');
+
+        const hasBranches = poster.branches.length > 0;
+        const linkSpec = JSON.stringify({
+          mainPrefix: `${poster.role}-m-`,
+          mainCount: poster.mainSteps.length,
+          branchSource: branchSourceStepId,
+          branches: poster.branches.map((br, bIdx) => ({
+            id: br.id,
+            prefix: `${poster.role}-b${bIdx}-s`,
+            count: br.steps.length
+          }))
+        });
+
+        return `
+          <section class="poster-sheet bg-white text-slate-800 rounded-2xl shadow-lg border border-slate-200 overflow-hidden" data-role="${poster.role}">
+            <div class="bg-gradient-to-r from-[#062d35] via-[#0d6373] to-[#158b9f] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold text-cyan-200 uppercase tracking-wider">SIMAK &bull; PT Pelayanan Energi Batam</div>
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${poster.bannerTitle}</h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">${poster.tabLabel}</span>
+            </div>
+
+            <div class="bg-white px-6 pt-5 pb-3 text-center">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${poster.flowTitle}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${poster.flowSubtitle}</p>
+            </div>
+
+            <div class="px-4 sm:px-6 pb-5">
+              <div class="wf-canvas relative bg-slate-100 rounded-2xl border border-slate-200 p-4 sm:p-6 overflow-hidden" data-links='${linkSpec}'>
+                <svg class="wf-svg hidden md:block pointer-events-none absolute inset-0 w-full h-full z-20"></svg>
+
+                <div class="wf-row grid grid-cols-1 ${mainColsClass} gap-x-8 gap-y-5 relative z-10 mx-auto">
+                  ${mainCardsHtml}
+                </div>
+
+                ${hasBranches ? `
+                  <div class="wf-branches mt-10 space-y-6 relative z-10">
+                    ${branchRowsHtml}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-200 px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+              <span><strong>Info Penting:</strong> ${poster.footerNote}</span>
+              <span class="text-slate-400 font-medium">Ikuti panah dari titik tombol &rarr; layar tujuan</span>
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    function orthogonalRoundedPath(pts, r = 6) {
+      if (pts.length < 2) return '';
+      let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      for (let i = 1; i < pts.length - 1; i++) {
+        const [x0, y0] = pts[i - 1];
+        const [x1, y1] = pts[i];
+        const [x2, y2] = pts[i + 1];
+        const dx1 = x1 - x0, dy1 = y1 - y0;
+        const dx2 = x2 - x1, dy2 = y2 - y1;
+        const len1 = Math.hypot(dx1, dy1);
+        const len2 = Math.hypot(dx2, dy2);
+        const rad = Math.min(r, len1 / 2, len2 / 2);
+        if (rad < 1) {
+          d += ` L ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+        } else {
+          const sx = x1 - (dx1 / len1) * rad;
+          const sy = y1 - (dy1 / len1) * rad;
+          const ex = x1 + (dx2 / len2) * rad;
+          const ey = y1 + (dy2 / len2) * rad;
+          d += ` L ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${x1.toFixed(1)} ${y1.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+        }
+      }
+      const last = pts[pts.length - 1];
+      d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+      return d;
+    }
+
+    function drawAllArrows() {
+      if (window.innerWidth < 768) return;
+
+      document.querySelectorAll('.wf-canvas').forEach((canvas, cIdx) => {
+        const sheet = canvas.closest('.poster-sheet');
+        if (sheet && sheet.classList.contains('hidden')) return;
+
+        const svg = canvas.querySelector('.wf-svg');
+        if (!svg) return;
+
+        const cRect = canvas.getBoundingClientRect();
+        if (cRect.width === 0 || cRect.height === 0) return;
+
+        svg.setAttribute('viewBox', `0 0 ${cRect.width} ${cRect.height}`);
+        const markerId = `wf-arrow-${cIdx}`;
+
+        const defs = `
+          <defs>
+            <marker id="${markerId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569" />
+            </marker>
+          </defs>
+        `;
+
+        const paths = [];
+        const spec = JSON.parse(canvas.getAttribute('data-links') || '{}');
+
+        const drawHorizontal = (fromKey, toKey) => {
+          const fromDot = canvas.querySelector(`[data-from="${fromKey}"]`);
+          const toBox = canvas.querySelector(`[data-target="${toKey}"]`);
+          const fromBox = canvas.querySelector(`[data-target="${fromKey}"]`) || (fromDot && fromDot.closest('.wf-branch-pill'));
+          if (!fromDot || !toBox || !fromBox) return;
+
+          const fDotR = fromDot.getBoundingClientRect();
+          const fBoxR = fromBox.getBoundingClientRect();
+          const tBoxR = toBox.getBoundingClientRect();
+
+          const x1 = fDotR.left + fDotR.width / 2 - cRect.left;
+          const y1 = fDotR.top + fDotR.height / 2 - cRect.top;
+          const x2 = tBoxR.left - cRect.left - 3;
+          const y2 = tBoxR.top + tBoxR.height * 0.5 - cRect.top;
+
+          if (x2 <= fBoxR.right - cRect.left) return;
+
+          const gapMidX = (fBoxR.right - cRect.left) + (tBoxR.left - fBoxR.right) / 2;
+          const d = orthogonalRoundedPath([
+            [x1, y1],
+            [gapMidX, y1],
+            [gapMidX, y2],
+            [x2, y2]
+          ], 6);
+
+          paths.push(`<path d="${d}" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#${markerId})" />`);
+        };
+
+        for (let i = 0; i < (spec.mainCount || 0) - 1; i++) {
+          drawHorizontal(`${spec.mainPrefix}${i}`, `${spec.mainPrefix}${i + 1}`);
+        }
+
+        if (spec.branchSource && spec.branches && spec.branches.length > 0) {
+          const srcDot = canvas.querySelector(`[data-from="${spec.branchSource}"]`);
+          const srcBox = canvas.querySelector(`[data-target="${spec.branchSource}"]`);
+          const rowEl = canvas.querySelector('.wf-row');
+          if (srcDot && srcBox && rowEl) {
+            const sDotR = srcDot.getBoundingClientRect();
+            const sBoxR = srcBox.getBoundingClientRect();
+            const rowR = rowEl.getBoundingClientRect();
+
+            const x1 = sDotR.left + sDotR.width / 2 - cRect.left;
+            const y1 = sDotR.top + sDotR.height / 2 - cRect.top;
+            const exitX = Math.max(x1 + 14, sBoxR.right - cRect.left + 16);
+            const gutterY = (rowR.bottom - cRect.top) + 18;
+            const spineX = 11;
+
+            const targets = [];
+            spec.branches.forEach(br => {
+              const pill = canvas.querySelector(`[data-target="pill-${br.id}"]`);
+              if (pill) {
+                const pR = pill.getBoundingClientRect();
+                targets.push({
+                  x: pR.left - cRect.left - 3,
+                  y: pR.top + pR.height / 2 - cRect.top
+                });
+              }
+            });
+
+            if (targets.length > 0) {
+              const lastY = targets[targets.length - 1].y;
+              const trunkD = orthogonalRoundedPath([
+                [x1, y1],
+                [exitX, y1],
+                [exitX, gutterY],
+                [spineX, gutterY],
+                [spineX, lastY]
+              ], 6);
+              paths.push(`<path d="${trunkD}" fill="none" stroke="#475569" stroke-width="1.6" />`);
+
+              targets.forEach(pt => {
+                const spurD = `M ${spineX.toFixed(1)} ${pt.y.toFixed(1)} L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
+                paths.push(`<path d="${spurD}" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#${markerId})" />`);
+              });
+            }
+          }
+        }
+
+        (spec.branches || []).forEach(br => {
+          if (br.count > 0) {
+            drawHorizontal(`pill-${br.id}`, `${br.prefix}0`);
+          }
+          for (let i = 0; i < br.count - 1; i++) {
+            drawHorizontal(`${br.prefix}${i}`, `${br.prefix}${i + 1}`);
+          }
+        });
+
+        svg.innerHTML = defs + paths.join('');
+      });
+    }
+
+    let currentTab = 'all';
+
+    function selectTab(role) {
+      currentTab = role;
+      document.querySelectorAll('.poster-sheet').forEach(el => {
+        if (role === 'all' || el.dataset.role === role) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === role) {
+          btn.className = 'tab-btn px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-[#158b9f] text-white';
+        } else {
+          btn.className = 'tab-btn px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-slate-200 text-slate-800';
+        }
+      });
+
+      requestAnimationFrame(() => setTimeout(drawAllArrows, 60));
+    }
+
+    function printSelected() {
+      document.body.setAttribute('data-print-mode', currentTab === 'all' ? 'all' : 'current');
+      drawAllArrows();
+      setTimeout(() => window.print(), 120);
+    }
+
+    function printAll() {
+      const prev = currentTab;
+      selectTab('all');
+      document.body.setAttribute('data-print-mode', 'all');
+      setTimeout(() => {
+        drawAllArrows();
+        window.print();
+        if (prev !== 'all') {
+          selectTab(prev);
+        }
+      }, 200);
+    }
+
+    renderPosters();
+
+    const ro = new ResizeObserver(() => drawAllArrows());
+    document.querySelectorAll('.wf-canvas').forEach(el => ro.observe(el));
+
+    window.addEventListener('load', () => setTimeout(drawAllArrows, 150));
+    window.addEventListener('resize', drawAllArrows);
+    window.addEventListener('beforeprint', drawAllArrows);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => setTimeout(drawAllArrows, 100));
+    }
+    setTimeout(drawAllArrows, 250);
+  </script>
+</body>
+</html>
